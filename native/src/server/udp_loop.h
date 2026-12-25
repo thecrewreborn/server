@@ -28,6 +28,9 @@ class UdpLoop {
 
   bool open(const std::string& ip, int port, bool broadcast, plat::Error* err);
   int port() const { return port_; }
+  static constexpr size_t BURST = 8;
+  static constexpr double BURST_GAP = 0.005;
+
   bool start(size_t max_datagram, OnDatagram on_datagram, OnSendFailed on_send_failed, OnDone on_done = nullptr);
   void serve(size_t max_datagram, const OnDatagram& on_datagram, const OnSendFailed& on_send_failed,
              const OnDone& on_done = nullptr);
