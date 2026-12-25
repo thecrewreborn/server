@@ -40,6 +40,9 @@ constexpr double BUDGET_IDLE_S = 600;
 constexpr int64_t HANDSHAKES_PER_S = 10;
 constexpr double PLAYER_IDLE_S = 30 * 60;
 constexpr size_t MAX_UNKNOWN = 1000;
+constexpr uint32_t T_NACK = 0xEF318FDD;
+constexpr double RESEND_WINDOW = 0.2;
+constexpr size_t TABLE_MAX = 65536;
 constexpr double SAY_WINDOW_S = 60;
 constexpr int64_t SAY_UNVERIFIED_PER_MIN = 20;
 constexpr int64_t LOG_UNVERIFIED_PER_MIN = 2000;
@@ -183,6 +186,9 @@ class Relay {
   bool bind_player(Session& sess, const Addr& addr, const Bytes& request, bool* bound, DatagramResult* r);
   virtual void tunnel(Session& sess, const Bytes& header, const Bytes& body, const Addr& addr, DatagramResult* r);
   void tunnel_plain(Session& sess, const Bytes& header, const Bytes& plain, const Addr& addr, DatagramResult* r);
+  void resend(Session& sess, const Bytes& header, const Bytes& body, const Addr& addr, DatagramResult* r);
+  static std::string chunk_key(const Addr& addr, uint32_t transfer, uint32_t channel, uint32_t chunk);
+  static void note(OrderedMap<double>& table, const std::string& key, double now, double window);
   Session* find(const Addr& addr) const;
 
   Core& core_;
@@ -199,6 +205,7 @@ class Relay {
   RateLimit handshakes_{HANDSHAKES_PER_S, 1.0};
   OrderedMap<Budget> budgets_;
   OrderedMap<std::shared_ptr<Session>> proven_;
+  OrderedMap<double> resent_;
   OrderedMap<Addr> guest_caches_;
   OrderedMap<Addr> player_caches_;
   int64_t reply_total_ = 0;

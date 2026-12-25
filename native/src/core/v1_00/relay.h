@@ -12,9 +12,6 @@ namespace v1_00 {
 constexpr int PORT_OFFSET = 100;
 constexpr double DUPLICATE_WINDOW = 0.5;
 constexpr size_t CHUNK = 1000;
-constexpr uint32_t T_NACK = 0xEF318FDD;
-constexpr double RESEND_WINDOW = 0.2;
-constexpr size_t TABLE_MAX = 65536;
 
 class Relay final : public v1_21::Relay {
  public:
@@ -34,13 +31,8 @@ class Relay final : public v1_21::Relay {
               v1_21::DatagramResult* r) override;
 
  private:
-  void resend(v1_21::Session& sess, const Bytes& header, const Bytes& body, const v1_21::Addr& addr,
-              v1_21::DatagramResult* r);
-  static void note(OrderedMap<double>& table, const std::string& key, double now, double window);
-
   Bytes key_;
   OrderedMap<double> seen_;
-  OrderedMap<double> resent_;
 };
 
 }
