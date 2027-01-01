@@ -26,11 +26,11 @@ again in the game. The very first start needs the server running.
 - Your own copy of The Crew for PS4 or PC, in one of these versions:
   - **PS4:** European version CUSA00161, on a console with GoldHEN, either with update 1.21 installed (the game info
     shows 01.21, with Wild Run) or as the base game without any update (01.00). Tested on a PS4 with firmware 11.50.
-    The base game 1.00 is new and experimental: tested from the start of the story to the first tuning shop.
   - **PC:** Ubisoft Connect or Steam version, `TheCrew.exe` 1.2.0.0 (build 502193). Tested on Windows 11, also
     Windows 11 on ARM (in a virtual machine).
 
-  Not tested yet: the PS5. Other PS4 regions and game versions don't work yet; the patch fits only CUSA00161 1.00
+  PS5: the PS4 version runs through backwards compatibility, with the same patch. Other PS4 regions and game
+  versions are not supported; the patch fits only CUSA00161 1.00
   and 1.21.
 - A computer on the same network as the console or the gaming PC: Windows 10 or 11, macOS 11 or later, or Linux on
   an x64 or ARM64 processor. The server is one program and needs nothing else installed. It can also run on the gaming
@@ -301,7 +301,6 @@ chat = on
 A player can then use the chat after the first story mission, as in the original game, and at once with
 `abilities = all`. The setting counts at each player's next login; no restart is needed and the saves stay as they
 are. Only the PC version has a text chat; the PS4 version has none, so PS4 players cannot read or write messages.
-On the PC the chat window opens and shows your own messages; chat between two PCs is not tested yet.
 
 ## Multiplayer
 
@@ -620,10 +619,8 @@ These rules apply to every server, at home and on the internet:
 - Anyone who can read a player's network traffic and knows the public relay key can replay that player's login ticket
   while any game plays with it; the ticket ends at the owner's next login or with `accounts free`. Only an attacker
   on the network path can do this.
-- A dropped repeat request (see "What the server checks") should look to the game like a lost connection; this is
-  not yet tested on a console.
-- `chat = on` gives PC players the game's text chat; the PS4 version has no text chat, and chat between two PCs is
-  not tested yet.
+- A dropped repeat request (see "What the server checks") looks to the game like a lost connection.
+- `chat = on` gives PC players the game's text chat; the PS4 version has no text chat.
 
 ## Support
 
